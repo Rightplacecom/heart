@@ -1,0 +1,448 @@
+:root {
+    --primary-love: #ff4d6d;
+    --primary-hover: #ff758f;
+    --soft-pink: #ffccd5;
+    --deep-blue: #03045e;
+    --glass-bg: rgba(255, 255, 255, 0.1);
+    --glass-border: rgba(255, 255, 255, 0.2);
+    --text-color: #ffffff;
+    --accent-glow: rgba(255, 77, 109, 0.6);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body,
+html {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: #050505;
+    color: var(--text-color);
+}
+
+#app {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+
+section {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+section.active {
+    display: flex;
+    opacity: 1;
+}
+
+/* Page 1: Login Styling */
+#login-page {
+    background-image: url('bg-first-page.png');
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    /* Parallax feel on desktop */
+}
+
+.overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* Slightly lighter gradient to let the stars shine through */
+    background: radial-gradient(circle at center, rgba(0, 0, 0, 0.2) 0%, rgba(0, 0, 0, 0.7) 100%);
+    z-index: 1;
+}
+
+.content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    width: 100%;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.glass-card {
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid var(--glass-border);
+    padding: 3rem 2.5rem;
+    border-radius: 32px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.4);
+    width: 100%;
+    max-width: 420px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.glass-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 15px 50px rgba(255, 77, 109, 0.2);
+}
+
+.glass-card h1 {
+    font-size: 2.2rem;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+    letter-spacing: -0.5px;
+}
+
+.glass-card p {
+    font-size: 0.95rem;
+    opacity: 0.8;
+    margin-bottom: 2.5rem;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+}
+
+input[type="password"] {
+    width: 100%;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid var(--glass-border);
+    padding: 16px;
+    border-radius: 16px;
+    color: white;
+    font-size: 1.5rem;
+    text-align: center;
+    letter-spacing: 8px;
+    outline: none;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+input[type="password"]:focus {
+    border-color: var(--primary-love);
+    background: rgba(255, 255, 255, 0.12);
+}
+
+button {
+    background: var(--primary-love);
+    border: none;
+    padding: 16px;
+    border-radius: 16px;
+    color: white;
+    font-weight: 600;
+    font-size: 1.1rem;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 4px 15px rgba(255, 77, 109, 0.4);
+}
+
+button:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(255, 77, 109, 0.6);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+.error-msg {
+    color: #ff4d6d;
+    font-size: 0.85rem;
+    margin-top: 1.2rem;
+    display: none;
+    font-weight: 500;
+}
+
+/* Page 2: Main Styling */
+#main-page {
+    background: #000;
+}
+
+.background-gif {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('https://i.pinimg.com/originals/77/30/f1/7730f1dc01b225319269cbc655cc1998.gif');
+    background-size: cover;
+    background-position: center;
+    z-index: 0;
+}
+
+.welcome-text {
+    font-family: 'Dancing Script', cursive;
+    font-size: 5rem;
+    color: white;
+    text-shadow: 0 0 30px var(--accent-glow);
+    margin-bottom: 2.5rem;
+    min-height: 7.5rem;
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+
+.welcome-text span {
+    display: inline-block;
+    opacity: 0;
+    transform: translateY(30px) scale(0.9);
+    filter: blur(10px);
+    animation: wordReveal 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes wordReveal {
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+    }
+}
+
+.letter-container {
+    margin-top: 2rem;
+    cursor: pointer;
+    transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.letter-container:hover {
+    transform: scale(1.15) rotate(5deg);
+}
+
+.envelope {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    animation: float 4s ease-in-out infinite;
+}
+
+.letter-icon {
+    font-size: 5rem;
+    filter: drop-shadow(0 0 20px rgba(255, 255, 255, 0.4));
+}
+
+.tap-hint {
+    color: white;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    font-weight: 600;
+    letter-spacing: 3px;
+    opacity: 0.6;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+
+    0%,
+    100% {
+        opacity: 0.4;
+    }
+
+    50% {
+        opacity: 1;
+    }
+}
+
+@keyframes float {
+
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-20px);
+    }
+}
+
+/* Modal Styling */
+.modal {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.9);
+    backdrop-filter: blur(10px);
+    z-index: 100;
+    display: none;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    max-width: 650px;
+    width: 90%;
+    max-height: 85vh;
+    overflow-y: auto;
+    position: relative;
+    padding: 5rem 3rem 3rem;
+    animation: modalIn 0.6s cubic-bezier(0.34, 1.56, 0.64, 1);
+    background: rgba(20, 20, 20, 0.6);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes modalIn {
+    from {
+        transform: translateY(50px) scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+    }
+}
+
+.close-btn {
+    position: absolute;
+    top: 25px;
+    right: 25px;
+    font-size: 2.5rem;
+    color: white;
+    cursor: pointer;
+    z-index: 101;
+    opacity: 0.7;
+    transition: opacity 0.3s;
+}
+
+.close-btn:hover {
+    opacity: 1;
+}
+
+.poem-content {
+    font-family: 'Outfit', sans-serif;
+    line-height: 1.8;
+    font-size: 1.25rem;
+    text-align: center;
+    color: #f0f0f0;
+}
+
+.poem-content p {
+    margin-bottom: 0.8rem;
+    opacity: 0;
+    transform: translateY(20px);
+    animation: fadeInUp 0.5s forwards;
+}
+
+@keyframes fadeInUp {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Delay for each line in modal */
+.poem-content p:nth-child(n) {
+    animation-delay: calc(0.1s * var(--line-index));
+}
+
+/* Custom Scrollbar */
+.modal-content::-webkit-scrollbar {
+    width: 5px;
+}
+
+.modal-content::-webkit-scrollbar-track {
+    background: rgba(255, 255, 255, 0.05);
+}
+
+.modal-content::-webkit-scrollbar-thumb {
+    background: var(--primary-love);
+    border-radius: 10px;
+}
+
+/* Responsiveness */
+@media (max-width: 1024px) {
+    .welcome-text {
+        font-size: 4.5rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .welcome-text {
+        font-size: 3.5rem;
+    }
+
+    .glass-card {
+        padding: 2.5rem 2rem;
+    }
+
+    .poem-content {
+        font-size: 1.1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .welcome-text {
+        font-size: 2.8rem;
+        min-height: 6rem;
+    }
+
+    .glass-card h1 {
+        font-size: 1.8rem;
+    }
+
+    .letter-icon {
+        font-size: 4rem;
+    }
+
+    .modal-content {
+        padding: 4rem 1.5rem 2rem;
+    }
+
+    .poem-content {
+        font-size: 1rem;
+    }
+
+    input[type="password"] {
+        font-size: 1.2rem;
+        padding: 14px;
+    }
+}
+
+/* Landscape Mode Fix */
+@media (max-height: 500px) and (orientation: landscape) {
+    .glass-card {
+        padding: 1.5rem;
+    }
+
+    .glass-card h1 {
+        font-size: 1.5rem;
+        margin-bottom: 0.2rem;
+    }
+
+    .glass-card p {
+        margin-bottom: 1rem;
+    }
+
+    .input-group {
+        gap: 10px;
+    }
+
+    input[type="password"] {
+        padding: 10px;
+    }
+
+    .welcome-text {
+        font-size: 2.5rem;
+        margin-bottom: 1rem;
+    }
+}
